@@ -34,6 +34,7 @@ class SiteColisTest {
     void poidsNulOuNegatifRefuse() {
         assertThrows(IllegalArgumentException.class, () -> new Colis("C-001", 0));
         assertThrows(IllegalArgumentException.class, () -> new Colis("C-001", -1));
+        assertThrows(IllegalArgumentException.class, () -> new Colis("C-001", Double.NaN));
     }
 
     @Test

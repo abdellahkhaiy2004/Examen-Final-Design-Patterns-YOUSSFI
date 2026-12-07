@@ -7,7 +7,7 @@ public class Colis {
 
     public Colis(String reference, double poidsKg) {
         if (reference == null || reference.isBlank()) throw new IllegalArgumentException("La référence du colis est obligatoire");
-        if (poidsKg <= 0) throw new IllegalArgumentException("Le poids du colis doit être strictement positif : " + poidsKg);
+        if (!(poidsKg > 0)) throw new IllegalArgumentException("Le poids du colis doit être strictement positif : " + poidsKg);
         this.reference = reference;
         this.poidsKg = poidsKg;
     }
