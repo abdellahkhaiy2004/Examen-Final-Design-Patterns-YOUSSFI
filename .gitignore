@@ -1,0 +1,23 @@
+# --- Build outputs ---
+target/
+*.class
+*.log
+
+# --- Documents (delivered separately, not source code) ---
+report/
+guide/
+*.pdf
+logo.png
+
+# --- IDE / OS ---
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.DS_Store
+Thumbs.db
+
+# --- Local tooling output ---
+.playwright-mcp/
