@@ -7,11 +7,13 @@ import java.util.List;
 /**
  * Expedition d'un colis le long d'un itineraire ordonne de troncons.
  * Contexte du pattern STATE : les operations sont deleguees a l'etat courant.
+ * Sujet du pattern OBSERVER : les abonnes sont notifies a chaque changement d'etat reussi.
  */
 public class Expedition {
     private final Colis colis;
     private final List<Troncon> itineraire = new ArrayList<>();
     private EtatExpedition etat = new EtatPreparation();
+    private final List<ExpeditionObserver> observateurs = new ArrayList<>();
 
     public Expedition(Colis colis) {
         if (colis == null) throw new IllegalArgumentException("Le colis est obligatoire");
@@ -34,6 +36,17 @@ public class Expedition {
 
     public void confirmerLivraison() {
         etat.confirmerLivraison(this);
+    }
+
+    // ------------------------------------------------------------ abonnements (Observer)
+
+    public void abonner(ExpeditionObserver observateur) {
+        if (observateur == null) throw new IllegalArgumentException("L'observateur est obligatoire");
+        if (!observateurs.contains(observateur)) observateurs.add(observateur);
+    }
+
+    public void desabonner(ExpeditionObserver observateur) {
+        observateurs.remove(observateur);
     }
 
     // ------------------------------------------------------------ itineraire et cout
@@ -77,8 +90,13 @@ public class Expedition {
         itineraire.remove(itineraire.size() - 1);
     }
 
+    /** Appele par un etat apres une transition reussie : change l'etat puis notifie les abonnes. */
     void changerEtat(EtatExpedition nouvelEtat) {
+        EtatExpedition ancienEtat = this.etat;
         this.etat = nouvelEtat;
+        for (ExpeditionObserver observateur : List.copyOf(observateurs)) {
+            observateur.etatChange(this, ancienEtat, nouvelEtat);
+        }
     }
 
     // ------------------------------------------------------------ accesseurs
