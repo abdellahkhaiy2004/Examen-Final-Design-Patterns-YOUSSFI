@@ -1,5 +1,9 @@
 package ma.enset.expedition.model;
 
+import ma.enset.expedition.securite.Role;
+import ma.enset.expedition.securite.SecurityContext;
+import ma.enset.expedition.securite.Utilisateur;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -12,8 +16,14 @@ class ExpeditionEtatTest {
     private final Site kenitra = new Site("KEN", "Kénitra", TypeSite.POINT_RELAIS);
     private Expedition expedition;
 
+    @AfterEach
+    void deconnecter() {
+        SecurityContext.deconnecter();
+    }
+
     @BeforeEach
     void setUp() {
+        SecurityContext.connecter(new Utilisateur("agent1", Role.AGENT)); // expedier/confirmer exigent le role AGENT
         expedition = new Expedition(new Colis("C-001", 2.5));
     }
 

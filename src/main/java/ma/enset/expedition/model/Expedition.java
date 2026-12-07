@@ -1,5 +1,8 @@
 package ma.enset.expedition.model;
 
+import ma.enset.expedition.securite.Role;
+import ma.enset.expedition.securite.RoleRequis;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -30,10 +33,12 @@ public class Expedition {
         etat.retirerDernierTroncon(this);
     }
 
+    @RoleRequis(Role.AGENT)
     public void expedier() {
         etat.expedier(this);
     }
 
+    @RoleRequis(Role.AGENT)
     public void confirmerLivraison() {
         etat.confirmerLivraison(this);
     }

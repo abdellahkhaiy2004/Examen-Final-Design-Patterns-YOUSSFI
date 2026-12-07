@@ -1,6 +1,10 @@
 package ma.enset.expedition.aspects;
 
 import ma.enset.expedition.model.*;
+import ma.enset.expedition.securite.Role;
+import ma.enset.expedition.securite.SecurityContext;
+import ma.enset.expedition.securite.Utilisateur;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -14,8 +18,14 @@ class JournalisationAspectTest {
     private final Site rabat = new Site("RAB", "Rabat", TypeSite.CENTRE_TRI);
     private Expedition expedition;
 
+    @AfterEach
+    void deconnecter() {
+        SecurityContext.deconnecter();
+    }
+
     @BeforeEach
     void setUp() {
+        SecurityContext.connecter(new Utilisateur("agent1", Role.AGENT)); // expedier/confirmer exigent le role AGENT
         expedition = new Expedition(new Colis("C-001", 2.5));
         expedition.ajouterTroncon(new TronconSimple(casa, rabat, 90, new TarifStandard()));
         Journal.vider();

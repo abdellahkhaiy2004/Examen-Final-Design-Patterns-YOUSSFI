@@ -2,6 +2,10 @@ package ma.enset.expedition.model;
 
 import ma.enset.expedition.observers.ServiceInformationClient;
 import ma.enset.expedition.observers.TableauDeBord;
+import ma.enset.expedition.securite.Role;
+import ma.enset.expedition.securite.SecurityContext;
+import ma.enset.expedition.securite.Utilisateur;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -15,8 +19,14 @@ class ExpeditionObserverTest {
     private TableauDeBord tableauDeBord;
     private ServiceInformationClient infoClient;
 
+    @AfterEach
+    void deconnecter() {
+        SecurityContext.deconnecter();
+    }
+
     @BeforeEach
     void setUp() {
+        SecurityContext.connecter(new Utilisateur("agent1", Role.AGENT)); // expedier/confirmer exigent le role AGENT
         expedition = new Expedition(new Colis("C-001", 2.5));
         expedition.ajouterTroncon(new TronconSimple(casa, rabat, 90, new TarifStandard()));
         tableauDeBord = new TableauDeBord();
