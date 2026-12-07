@@ -17,6 +17,8 @@
         <aspectj.version>1.9.22.1</aspectj.version>
         <javafx.version>21.0.5</javafx.version>
         <junit.version>5.12.2</junit.version>
+        <!-- classe lancee par mvn exec:java (modifiable avec -Dexec.mainClass=...) -->
+        <exec.mainClass>ma.enset.expedition.Main</exec.mainClass>
     </properties>
 
     <dependencies>
@@ -98,9 +100,6 @@
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.5.0</version>
-                <configuration>
-                    <mainClass>ma.enset.expedition.Main</mainClass>
-                </configuration>
             </plugin>
 
             <!-- mvn javafx:run : graphical interface -->
